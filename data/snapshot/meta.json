@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "files": {
     "models": 723,
     "text-to-speech": 103,
     "text-to-image": 88,
-    "text-to-video": 50,
-    "image-to-video": 50
+    "text-to-video": 51,
+    "image-to-video": 51
   },
   "sources": {
     "models": {
@@ -29,13 +29,13 @@
     "text-to-video": {
       "source": "lmarena",
       "label": "LMArena",
-      "date": "2026-11-09",
+      "date": "2026-11-30",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     },
     "image-to-video": {
       "source": "lmarena",
       "label": "LMArena",
-      "date": "2026-11-09",
+      "date": "2026-11-30",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
   }

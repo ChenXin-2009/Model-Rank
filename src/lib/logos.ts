@@ -274,6 +274,14 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/runway.svg",
     "name": "Runway"
   },
+  "pixverse": {
+    "file": "/img/logos/pixverse.svg",
+    "name": "Pixverse"
+  },
+  "lightricks": {
+    "file": "/img/logos/lightricks.svg",
+    "name": "Lightricks"
+  },
   "genmo": {
     "file": "/img/logos/genmo.png",
     "name": "Genmo"
