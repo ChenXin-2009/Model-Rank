@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       date:
-        description: "指定快照日期（YYYY-MM-DD），留空则自动探测最新可用日期"
+        description: "指定镜像快照日期（YYYY-MM-DD），留空则优先用官方 API、镜像兜底"
         required: false
         type: string
 
@@ -37,6 +37,7 @@ jobs:
         env:
           SNAPSHOT_DATE: ${{ inputs.date }}
           SNAPSHOT_LOOKBACK_DAYS: "30"
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
         run: |
           args=()
           if [ -n "$SNAPSHOT_DATE" ]; then
@@ -49,7 +50,7 @@ jobs:
           echo "code=$code" >> "$GITHUB_OUTPUT"
           if [ "$code" -eq 2 ]; then
             # 上游没有新快照：保留旧数据，不把定时任务标红
-            echo "::warning::上游暂无可用新快照，已保留现有数据"
+            echo "::warning::Artificial Analysis 官方 API 与每日镜像均无可用数据，已保留现有快照"
           elif [ "$code" -ne 0 ]; then
             exit "$code"
           fi
@@ -103,7 +104,7 @@ jobs:
             node -e "const m=require('./data/snapshot/meta.json');for(const [k,v] of Object.entries(m.sources||{}))console.log('| '+k+' | '+(v.label||v.source||'-')+' | '+v.date+' |')"
           } >> "$GITHUB_STEP_SUMMARY"
           if [ "$AGE" -ge 3 ]; then
-            echo "::warning::文本/语音快照已 $AGE 天未更新（LLM Rank 上游停更）"
+            echo "::warning::文本/语音快照已 $AGE 天未更新（Artificial Analysis 官方 API 与镜像均未产出新数据）"
           fi
 
       - name: Commit data changes
@@ -146,9 +147,9 @@ jobs:
         run: |
           gh label create data-stale --repo "$GITHUB_REPOSITORY" --color FBCA04 --description "上游数据快照过期" 2>/dev/null || true
           NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --label data-stale --state open --json number --jq '.[0].number // empty')
-          BODY=$(printf '文本/语音快照来自 LLM Rank（Artificial Analysis），最新为 `%s`，已 **%s 天** 未更新。\n\nArena 榜（文生图 / 文生视频 / 图生视频）已切换到 LMArena，目前最新数据为 `%s`。\n\n刷新工作流会继续每天检查并保留最后一份可用数据；LLM Rank 恢复后本 issue 会自动关闭。\n\n- LLM Rank：https://llmrank.cn\n- LMArena 数据集：https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset' "$DATE" "$AGE" "$LATEST")
+          BODY=$(printf '文本/语音快照来自 Artificial Analysis（官方 Data API v2，镜像兜底），最新为 `%s`，已 **%s 天** 未更新。\n\nArena 榜（文生图 / 文生视频 / 图生视频）来自 LMArena，目前最新数据为 `%s`。\n\n刷新工作流会继续每天检查并保留最后一份可用数据；上游恢复后本 issue 会自动关闭。请检查仓库 Secrets 中的 `AA_API_KEY` 是否仍有效。\n\n- Artificial Analysis Data API：https://artificialanalysis.ai/data-api\n- 每日镜像：https://github.com/Maicarons/artificial-analysis-leaderboards\n- LMArena 数据集：https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset' "$DATE" "$AGE" "$LATEST")
           if [ -z "$NUM" ]; then
-            gh issue create --repo "$GITHUB_REPOSITORY" --title "文本数据快照已过期：LLM Rank 上游停更" --label data-stale --body "$BODY"
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "文本数据快照已过期：Artificial Analysis 上游停更" --label data-stale --body "$BODY"
           else
             gh issue edit "$NUM" --repo "$GITHUB_REPOSITORY" --body "$BODY"
           fi
@@ -161,5 +162,5 @@ jobs:
         run: |
           NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --label data-stale --state open --json number --jq '.[0].number // empty')
           if [ -n "$NUM" ]; then
-            gh issue close "$NUM" --repo "$GITHUB_REPOSITORY" --comment "LLM Rank 文本/语音快照已恢复，当前快照：\`$DATE\`。"
+            gh issue close "$NUM" --repo "$GITHUB_REPOSITORY" --comment "Artificial Analysis 文本/语音快照已恢复，当前快照：\`$DATE\`。"
           fi

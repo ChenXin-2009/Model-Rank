@@ -10,6 +10,7 @@ export interface Evaluations {
   artificial_analysis_intelligence_index: number | null
   artificial_analysis_coding_index: number | null
   artificial_analysis_math_index: number | null
+  artificial_analysis_agentic_index: number | null
   mmlu_pro: number | null
   gpqa: number | null
   hle: number | null
@@ -24,6 +25,12 @@ export interface Evaluations {
   terminalbench_v2_1: number | null
   tau2: number | null
   tau_banking: number | null
+  /** 以下为 Artificial Analysis 新版榜单公开的评测 */
+  aa_omniscience: number | null
+  critpt: number | null
+  mmmu_pro: number | null
+  gdpval_aa_normalized: number | null
+  apex_agents: number | null
 }
 
 export interface Pricing {

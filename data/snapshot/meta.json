@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-04",
   "files": {
-    "models": 723,
+    "models": 703,
     "text-to-speech": 103,
     "text-to-image": 88,
     "text-to-video": 51,
@@ -9,16 +9,17 @@
   },
   "sources": {
     "models": {
-      "source": "llmrank",
-      "label": "Artificial Analysis（LLM Rank 快照）",
-      "date": "2026-11-05",
-      "url": "https://llmrank.cn"
+      "source": "artificial-analysis-mirror",
+      "label": "Artificial Analysis（每日镜像）",
+      "date": "2026-12-04",
+      "url": "https://raw.githubusercontent.com/Maicarons/artificial-analysis-leaderboards/main/data/2026-12-05/llms.json",
+      "releaseDatesFrom": "https://raw.githubusercontent.com/garo-pro/aa-leaderboards/main/tables/llms.md"
     },
     "text-to-speech": {
-      "source": "llmrank",
-      "label": "Artificial Analysis（LLM Rank 快照）",
-      "date": "2026-11-05",
-      "url": "https://llmrank.cn"
+      "source": "artificial-analysis-mirror",
+      "label": "Artificial Analysis（每日镜像）",
+      "date": "2026-12-04",
+      "url": "https://raw.githubusercontent.com/Maicarons/artificial-analysis-leaderboards/main/data/2026-12-05/text-to-speech.json"
     },
     "text-to-image": {
       "source": "lmarena",

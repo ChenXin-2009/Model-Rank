@@ -1,30 +1,44 @@
-// 从 llmrank OSS 拉取每日数据快照到 data/snapshot/
-// 用法: node scripts/fetch-data.mjs  [--date 2026-08-08]
+// 文本榜 / 文生音榜数据抓取
+// 主源：Artificial Analysis 官方 Data API v2（Free tier，需要 AA_API_KEY）
+// 兜底与补全：Artificial Analysis 每日镜像 Maicarons/artificial-analysis-leaderboards
+// 用法: node scripts/fetch-data.mjs [--date 2026-12-05]
+//   --date 指定镜像快照日期（手动回补），指定后本次只走镜像，不请求官方 API
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
+import {
+  applyReleaseDates,
+  enrichTextModels,
+  mapArenaModel,
+  mapTextModel,
+  parseReleaseDates,
+} from "./lib/aa-mapping.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const DATA_DIR = join(ROOT, "data", "snapshot")
-const BASE = "https://llmrank.oss-rg-china-mainland.aliyuncs.com/data"
 
-// 文本与语音仍从 llmrank 拉取；三个 Arena 榜已切换到 LMArena（scripts/fetch-lmarena.mjs）
-const FILE_NAMES = ["models", "text-to-speech"]
-const LLM_RANK_LABEL = "Artificial Analysis（LLM Rank 快照）"
+const AA_BASE = "https://artificialanalysis.ai/api/v2"
+const AA_LANGUAGE_PATH = "/language/models/free"
+const AA_TTS_PATH = "/media/text-to-speech/models/free"
+const AA_KEY = (process.env.AA_API_KEY ?? "").trim()
 
-// 自动探测最近多少天内的快照（上游偶尔延迟发布时仍可回退）
-const LOOKBACK_DAYS = Math.max(1, Number(process.env.SNAPSHOT_LOOKBACK_DAYS) || 30)
+const MIRROR_REPO = "Maicarons/artificial-analysis-leaderboards"
+const MIRROR_BASE = `https://raw.githubusercontent.com/${MIRROR_REPO}/main/data`
+const MIRROR_URL = `https://github.com/${MIRROR_REPO}`
+// 由官方 API 生成的公开表格，用来补镜像快照缺失的上线日期（镜像页面不返回该字段）
+const RELEASE_TABLE_URL = "https://raw.githubusercontent.com/garo-pro/aa-leaderboards/main/tables/llms.md"
+
+const LOOKBACK_DAYS = Math.max(1, Number(process.env.SNAPSHOT_LOOKBACK_DAYS) || 7)
+const MAX_API_PAGES = 20
+
+const API_LABEL = "Artificial Analysis（官方 Data API v2）"
+const MIRROR_LABEL = "Artificial Analysis（每日镜像）"
 
 function todayStr(offset = 0) {
   const d = new Date()
   d.setDate(d.getDate() + offset)
   const p = (n) => String(n).padStart(2, "0")
   return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`
-}
-
-function fallbackArgs() {
-  const idx = process.argv.indexOf("--date")
-  return idx >= 0 ? process.argv[idx + 1] : null
 }
 
 function ageInDays(date) {
@@ -42,30 +56,151 @@ function readExistingMeta() {
   }
 }
 
-/** 从今天往前探测，返回最近一个有 models 数据的日期 */
-async function findLatestDate() {
+async function fetchJson(url, { headers = {}, timeoutMs = 30000 } = {}) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+  try {
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      headers: { "user-agent": "modelrank-refresh/2.0", ...headers },
+    })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return await res.json()
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function fetchText(url) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 30000)
+  try {
+    const res = await fetch(url, {
+      signal: ctrl.signal,
+      headers: { "user-agent": "modelrank-refresh/2.0" },
+    })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return await res.text()
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+async function headOk(url) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 10000)
+  try {
+    const res = await fetch(url, {
+      method: "HEAD",
+      signal: ctrl.signal,
+      headers: { "user-agent": "modelrank-refresh/2.0" },
+    })
+    return res.ok
+  } catch {
+    return false
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/** 官方 API：分页拉全部语言模型 */
+async function fetchApiLanguage() {
+  if (!AA_KEY) return null
+  const rows = []
+  for (let page = 1; page <= MAX_API_PAGES; page++) {
+    const json = await fetchJson(`${AA_BASE}${AA_LANGUAGE_PATH}?page=${page}`, {
+      headers: { "x-api-key": AA_KEY, accept: "application/json" },
+    })
+    const data = json?.data
+    if (!Array.isArray(data) || !data.length) break
+    rows.push(...data)
+    if (!json?.pagination?.has_more) break
+  }
+  const models = rows.map(mapTextModel).filter(Boolean)
+  if (!models.length) throw new Error("official API returned no language models")
+  console.log(`[fetch] official API models OK (${models.length})`)
+  return models
+}
+
+/** 官方 API：语音 Arena；免费接口没有名次，按 Elo 降序现算 */
+async function fetchApiTts() {
+  if (!AA_KEY) return null
+  const json = await fetchJson(`${AA_BASE}${AA_TTS_PATH}`, {
+    headers: { "x-api-key": AA_KEY, accept: "application/json" },
+  })
+  const list = (json?.data ?? [])
+    .map(mapArenaModel)
+    .filter(Boolean)
+    .sort((a, b) => b.elo - a.elo)
+    .map((m, i) => ({ ...m, rank: m.rank ?? i + 1 }))
+  if (!list.length) throw new Error("official API returned no TTS models")
+  console.log(`[fetch] official API text-to-speech OK (${list.length})`)
+  return list
+}
+
+/** 镜像：优先读 latest.json 指针，失败时向前探测 */
+async function findMirrorDate(manualDate) {
+  if (manualDate) return { date: manualDate, fromPointer: false }
+  try {
+    const pointer = await fetchJson(`${MIRROR_BASE}/latest.json`, { timeoutMs: 15000 })
+    if (/^\d{4}-\d{2}-\d{2}$/.test(pointer?.date ?? "")) {
+      return { date: pointer.date, fromPointer: true }
+    }
+  } catch (e) {
+    console.log(`[fetch] mirror latest.json unavailable: ${e.message}`)
+  }
   for (let i = 0; i < LOOKBACK_DAYS; i++) {
     const candidate = todayStr(-i)
-    try {
-      const probe = await fetchJson(`${BASE}/${candidate}/models.json`, 10000)
-      if (probe?.data?.length > 0) return candidate
-    } catch (e) {
-      // 404 表示当天没有快照，继续向前找；其它错误打日志方便排查
-      if (!/HTTP 404/.test(e.message)) console.log(`[fetch] probe ${candidate} failed: ${e.message}`)
+    if (await headOk(`${MIRROR_BASE}/${candidate}/llms.json`)) {
+      return { date: candidate, fromPointer: false }
     }
   }
   return null
 }
 
-async function fetchJson(url, timeoutMs = 30000) {
-  const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs)
+/** 镜像：取指定日期的 llms / text-to-speech 快照 */
+async function fetchMirror(manualDate) {
+  const found = await findMirrorDate(manualDate)
+  if (!found) {
+    console.error(`[fetch] mirror has no snapshot in the last ${LOOKBACK_DAYS} days`)
+    return null
+  }
+  const { date } = found
+  const out = { date, models: [], tts: [], originalDate: date, fromPointer: found.fromPointer }
+
+  const tasks = [
+    ["models", "llms", (rows) => rows.map(mapTextModel).filter(Boolean)],
+    ["tts", "text-to-speech", (rows) => rows.map(mapArenaModel).filter(Boolean)],
+  ]
+  await Promise.all(
+    tasks.map(async ([key, file, convert]) => {
+      try {
+        const json = await fetchJson(`${MIRROR_BASE}/${date}/${file}.json`, { timeoutMs: 60000 })
+        const rows = Array.isArray(json?.models) ? json.models : []
+        const mapped = convert(rows)
+        if (!mapped.length) throw new Error("empty rows")
+        out[key] = mapped
+        if (key === "models" && /^\d{4}-\d{2}-\d{2}$/.test(json?.meta?.original_date ?? "")) {
+          out.originalDate = json.meta.original_date
+        }
+        console.log(`[fetch] mirror ${file}.json OK (${mapped.length}, ${date})`)
+      } catch (e) {
+        console.log(`[fetch] mirror ${file}.json MISSING: ${e.message}`)
+      }
+    }),
+  )
+  return out.models.length || out.tts.length ? out : null
+}
+
+/** 公开表格里的 release_date；失败时返回 null，不影响主流程 */
+async function fetchReleaseDates() {
   try {
-    const res = await fetch(url, { signal: ctrl.signal, headers: { "user-agent": "modelrank-refresh/1.0" } })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    return await res.json()
-  } finally {
-    clearTimeout(timer)
+    const dates = parseReleaseDates(await fetchText(RELEASE_TABLE_URL))
+    console.log(`[fetch] release dates from public table (${dates.size})`)
+    return dates.size ? dates : null
+  } catch (e) {
+    console.log(`[fetch] release dates table unavailable: ${e.message}`)
+    return null
   }
 }
 
@@ -81,7 +216,7 @@ async function fetchExchangeRate() {
     : null
   for (const src of EXCHANGE_SOURCES) {
     try {
-      const json = await fetchJson(src.url, 10000)
+      const json = await fetchJson(src.url, { timeoutMs: 10000 })
       const { rate, updated } = src.pick(json)
       if (typeof rate === "number" && rate > 0) {
         return { rate: Number(rate.toFixed(4)), updated: updated ?? null, source: src.name }
@@ -97,56 +232,110 @@ async function fetchExchangeRate() {
   return { rate: 7.2, updated: null, source: "default" }
 }
 
-/**
- * 拉取快照。
- * @returns {Promise<0|2>} 0 = 已更新；2 = 上游没有可用快照（保留现有数据）
- */
+function writeSnapshot(name, rows, sourceInfo) {
+  writeFileSync(
+    join(DATA_DIR, `${name}.json`),
+    JSON.stringify({
+      status: 200,
+      source: sourceInfo.source,
+      source_url: sourceInfo.url,
+      date: sourceInfo.date,
+      data: rows,
+    }),
+  )
+}
+
 async function fetchSnapshot() {
   mkdirSync(DATA_DIR, { recursive: true })
-  let date = fallbackArgs()
+  const idx = process.argv.indexOf("--date")
+  const manualDate = idx >= 0 ? process.argv[idx + 1] : null
+  if (manualDate) console.log(`[fetch] mirror snapshot date (manual): ${manualDate}`)
 
-  if (date) {
-    console.log(`[fetch] snapshot date (manual): ${date}`)
-  } else {
-    console.log(`[fetch] probing latest snapshot (up to ${LOOKBACK_DAYS} days back)`)
-    date = await findLatestDate()
-    if (!date) {
-      console.error(`[fetch] no snapshot published in the last ${LOOKBACK_DAYS} days; keeping existing data`)
-      return 2
-    }
-  }
-
-  console.log(`[fetch] snapshot date: ${date}`)
   const oldMeta = readExistingMeta()
-  const summary = { date, files: {}, sources: {} }
-  for (const name of FILE_NAMES) {
-    const url = `${BASE}/${date}/${name}.json`
+  let apiModels = null
+  let apiTts = null
+  if (!manualDate && AA_KEY) {
     try {
-      const json = await fetchJson(url)
-      const rows = json?.data?.length ?? 0
-      if (!rows) { console.log(`[fetch] ${name}.json -> empty, skip`); continue }
-      const file = join(DATA_DIR, `${name}.json`)
-      writeFileSync(file, JSON.stringify(json, null, 0))
-      summary.files[name] = rows
-      summary.sources[name] = {
-        source: "llmrank",
-        label: LLM_RANK_LABEL,
-        date,
-        url: "https://llmrank.cn",
-      }
-      console.log(`[fetch] ${name}.json OK (${rows})`)
+      apiModels = await fetchApiLanguage()
     } catch (e) {
-      console.log(`[fetch] ${name}.json MISSING: ${e.message}`)
+      console.warn(`[fetch] official API language FAILED, falling back to mirror: ${e.message}`)
     }
+    try {
+      apiTts = await fetchApiTts()
+    } catch (e) {
+      console.warn(`[fetch] official API TTS FAILED, falling back to mirror: ${e.message}`)
+    }
+  } else if (!AA_KEY && !manualDate) {
+    console.log("[fetch] AA_API_KEY not set; using mirror snapshot only")
   }
 
-  // 没有任何文件时保持旧快照不动，避免把 meta.json 覆盖成空数据
+  const mirror = await fetchMirror(manualDate)
+  const releaseDates = await fetchReleaseDates()
+  const summary = { date: "", files: {}, sources: {} }
+
+  if (apiModels) {
+    const models = mirror?.models?.length ? enrichTextModels(apiModels, mirror.models) : apiModels
+    const modelSource = {
+      source: "artificial-analysis",
+      label: API_LABEL,
+      date: todayStr(),
+      url: `${AA_BASE}${AA_LANGUAGE_PATH}`,
+    }
+    if (mirror?.models?.length) {
+      modelSource.enrichedBy = MIRROR_URL
+      console.log(`[fetch] enriched ${models.length} models with mirror evaluations (${mirror.originalDate})`)
+    }
+    const filledDates = applyReleaseDates(models, releaseDates)
+    if (filledDates) {
+      modelSource.releaseDatesFrom = RELEASE_TABLE_URL
+      console.log(`[fetch] filled ${filledDates} release dates`)
+    }
+    writeSnapshot("models", models, modelSource)
+    summary.files.models = models.length
+    summary.sources.models = modelSource
+
+    if (apiTts) {
+      const ttsSource = { source: "artificial-analysis", label: API_LABEL, date: todayStr(), url: `${AA_BASE}${AA_TTS_PATH}` }
+      writeSnapshot("text-to-speech", apiTts, ttsSource)
+      summary.files["text-to-speech"] = apiTts.length
+      summary.sources["text-to-speech"] = ttsSource
+    }
+  } else if (mirror?.models?.length) {
+    const modelSource = {
+      source: "artificial-analysis-mirror",
+      label: MIRROR_LABEL,
+      date: mirror.originalDate,
+      url: `${MIRROR_BASE}/${mirror.date}/llms.json`,
+    }
+    const filledDates = applyReleaseDates(mirror.models, releaseDates)
+    if (filledDates) {
+      modelSource.releaseDatesFrom = RELEASE_TABLE_URL
+      console.log(`[fetch] filled ${filledDates} release dates`)
+    }
+    writeSnapshot("models", mirror.models, modelSource)
+    summary.files.models = mirror.models.length
+    summary.sources.models = modelSource
+  }
+
+  if (!summary.sources["text-to-speech"] && mirror?.tts?.length) {
+    const ttsSource = {
+      source: "artificial-analysis-mirror",
+      label: MIRROR_LABEL,
+      date: mirror.originalDate,
+      url: `${MIRROR_BASE}/${mirror.date}/text-to-speech.json`,
+    }
+    writeSnapshot("text-to-speech", mirror.tts, ttsSource)
+    summary.files["text-to-speech"] = mirror.tts.length
+    summary.sources["text-to-speech"] = ttsSource
+  }
+
+  // 两个文件都拿不到：保留现有快照，不覆盖 meta
   if (!Object.keys(summary.files).length) {
-    console.error(`[fetch] snapshot ${date} has no usable files; keeping existing data`)
+    console.error("[fetch] no usable data from API or mirror; keeping existing data")
     return 2
   }
 
-  // 保留未由 llmrank 更新的文件（例如 LMArena 的 Arena 榜）及其来源日期
+  // 保留不由本脚本更新的文件（LMArena 的 Arena 榜）及其来源日期
   for (const [name, rows] of Object.entries(oldMeta?.files ?? {})) {
     if (!(name in summary.files)) summary.files[name] = rows
   }
@@ -156,10 +345,10 @@ async function fetchSnapshot() {
   for (const name of Object.keys(summary.files)) {
     if (!summary.sources[name]) {
       summary.sources[name] = {
-        source: "llmrank",
-        label: LLM_RANK_LABEL,
-        date: oldMeta?.date ?? date,
-        url: "https://llmrank.cn",
+        source: "artificial-analysis",
+        label: API_LABEL,
+        date: oldMeta?.date ?? todayStr(),
+        url: AA_BASE,
       }
     }
   }
@@ -167,9 +356,9 @@ async function fetchSnapshot() {
   if (sourceDates.length) summary.date = sourceDates[sourceDates.length - 1]
 
   writeFileSync(join(DATA_DIR, "meta.json"), JSON.stringify(summary, null, 2) + "\n")
-  const age = ageInDays(date)
+  const age = ageInDays(summary.date)
   if (age !== null && age > 1) {
-    console.warn(`[fetch] WARNING: latest upstream snapshot is ${age} days old (${date})`)
+    console.warn(`[fetch] WARNING: latest upstream data is ${age} days old (${summary.date})`)
   }
   console.log(`[fetch] done, meta: ${JSON.stringify(summary)}`)
   return 0
@@ -183,4 +372,7 @@ async function main() {
   process.exitCode = await fetchSnapshot()
 }
 
-main().catch((e) => { console.error("[fetch] fatal:", e); process.exit(1) })
+main().catch((e) => {
+  console.error("[fetch] fatal:", e)
+  process.exit(1)
+})

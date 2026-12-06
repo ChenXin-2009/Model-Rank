@@ -10,6 +10,7 @@
     "start": "next start",
     "refresh": "node scripts/fetch-data.mjs && node scripts/fetch-lmarena.mjs && node scripts/sync-logos.mjs",
     "test": "jest --passWithNoTests",
+    "test:fetch": "node --test scripts/lib/*.test.mjs",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage --passWithNoTests"
   },
