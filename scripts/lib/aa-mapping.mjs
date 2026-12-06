@@ -20,22 +20,14 @@ function text(value) {
 /** 本站评测列 -> 上游字段名（按顺序取第一个有数值的） */
 export const EVAL_ALIASES = {
   artificial_analysis_intelligence_index: ["artificial_analysis_intelligence_index"],
-  artificial_analysis_coding_index: ["artificial_analysis_coding_index"],
-  artificial_analysis_math_index: ["artificial_analysis_math_index"],
   artificial_analysis_agentic_index: ["artificial_analysis_agentic_index"],
-  mmlu_pro: ["mmlu_pro"],
   gpqa: ["gpqa"],
   hle: ["hle"],
-  livecodebench: ["livecodebench", "live_code_bench"],
   scicode: ["scicode", "sci_code"],
-  math_500: ["math_500", "math500"],
-  aime: ["aime"],
-  aime_25: ["aime_25", "aime2025"],
   ifbench: ["ifbench"],
   lcr: ["lcr", "aa_lcr"],
   terminalbench_hard: ["terminalbench_hard", "terminal_bench_hard"],
   tau2: ["tau2", "tau2_bench"],
-  tau_banking: ["tau_banking"],
   aa_omniscience: ["aa_omniscience"],
   critpt: ["critpt"],
   mmmu_pro: ["mmmu_pro"],
@@ -63,6 +55,7 @@ export function mapCreator(raw, fallbackName = "Unknown") {
     id: text(raw?.id) || slugify(name),
     name,
     slug: text(raw?.slug) || slugify(name),
+    logo: text(raw?.logo) ?? null,
   }
 }
 

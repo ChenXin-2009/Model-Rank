@@ -21,13 +21,18 @@ test("评测字段别名映射（镜像字段名 -> 本站列名）", () => {
     aa_lcr: 0.8,
     terminal_bench_hard: 0.4,
     tau2_bench: 0.9,
+    mmlu_pro: 0.5,
+    aime: 0.4,
     artificial_analysis_coding_index: null,
   })
   assert.equal(mapped.artificial_analysis_intelligence_index, 60)
   assert.equal(mapped.lcr, 0.8)
   assert.equal(mapped.terminalbench_hard, 0.4)
   assert.equal(mapped.tau2, 0.9)
+  // 已停发的旧口径不再进入统一后的评测列
   assert.equal("artificial_analysis_coding_index" in mapped, false)
+  assert.equal("mmlu_pro" in mapped, false)
+  assert.equal("aime" in mapped, false)
 })
 
 test("官方 API 字段 -> TextModel", () => {
@@ -68,6 +73,7 @@ test("镜像字段 -> TextModel（creator/speed、混合价、别名评测）", 
   })
   assert.equal(model.model_creator.slug, "google")
   assert.equal(model.evaluations.lcr, 0.75)
+  assert.equal(model.evaluations.mmlu_pro, undefined)
   assert.equal(model.pricing.price_1m_blended_3_to_1, 3.2)
   assert.equal(model.median_output_tokens_per_second, 175)
   assert.equal(model.median_time_to_first_answer_token, null)
@@ -120,6 +126,15 @@ test("Markdown 表格解析上线日期并回填", () => {
   assert.equal(models[1].release_date, "")
 })
 
+test("厂商 logo 文件名从上游保留，供图标映射使用", () => {
+  const model = mapTextModel({
+    name: "Model X",
+    slug: "model-x",
+    creator: { name: "Z AI", logo: "zai.svg" },
+  })
+  assert.equal(model.model_creator.logo, "zai.svg")
+})
+
 test("竞技场模型：ci_95 转换与名次回退", () => {
   const byId = mapArenaModel({
     id: "a1",
@@ -133,7 +148,7 @@ test("竞技场模型：ci_95 转换与名次回退", () => {
     id: "a1",
     name: "TTS One",
     slug: "tts-one",
-    model_creator: { id: "vendor", name: "Vendor", slug: "vendor" },
+    model_creator: { id: "vendor", name: "Vendor", slug: "vendor", logo: null },
     elo: 1334.5,
     rank: 1,
     ci95: "-15/+15",

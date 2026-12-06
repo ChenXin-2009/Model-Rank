@@ -32,6 +32,11 @@ npm run test:fetch # 测试数据映射逻辑
 - 上游延迟或停更时，镜像日期指针失败会向前回退最多 7 天探测（`SNAPSHOT_LOOKBACK_DAYS` 可调整），保留最后一份可用数据；文本/语音连续 3 天未更新会自动创建 `data-stale` issue 告警，恢复后自动关闭；LMArena 拉取失败时保留上一份 Arena 榜
 - 手动刷新：`node scripts/fetch-data.mjs [--date YYYY-MM-DD]`、`node scripts/fetch-lmarena.mjs` 或 `npm run refresh`；`--date` 指定镜像快照日期，指定后本次只走镜像（便于回补）；也可以在 Actions 页面手动触发 `Refresh data` 并指定日期
 
+## 口径说明
+
+- **评测列**只保留 Artificial Analysis 当前对外发布的评测项（智能指数、智能体指数、GPQA、HLE、SciCode、IFBench、LCR、TerminalBench Hard、Tau2、AA 全知、CritPt、MMMU Pro、GDPval、APEX-Agents）；旧数据源里的 MMLU Pro、LiveCodeBench、MATH500、AIME、τ-banking 等已停发项不再展示，避免同一张表里混用两套口径。
+- **开发商图标**统一以新数据的厂商标识为准：`scripts/sync-logos.mjs` 优先按厂商名复用已有图标，其次用上游 `creator.logo` 文件名，最后才按 slug 猜测并从 AA CDN 拉取。`OFFLINE=1 node scripts/sync-logos.mjs` 可只按本地文件重建映射；找不到图标的厂商显示首字母圆标。
+
 > 授权提醒：Artificial Analysis 免费 API 的条款限定内部使用，对外再分发需自行确认授权或购买相应套餐；本项目仅按许可要求标注数据来源，商用前请核对官方条款。
 
 > 注意：榜单数据为公开第三方评测汇总，仅供选型参考，不构成任何能力或质量保证。

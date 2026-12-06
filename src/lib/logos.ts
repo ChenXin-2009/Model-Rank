@@ -6,117 +6,109 @@ export interface CreatorLogoInfo {
 }
 
 export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
+  "z-ai": {
+    "file": "/img/logos/zai_small.svg",
+    "name": "Z AI"
+  },
   "google": {
     "file": "/img/logos/google_small.svg",
     "name": "Google"
-  },
-  "anthropic": {
-    "file": "/img/logos/anthropic_small.svg",
-    "name": "Anthropic"
-  },
-  "openai": {
-    "file": "/img/logos/openai_small.svg",
-    "name": "OpenAI"
-  },
-  "meta": {
-    "file": "/img/logos/meta_small.svg",
-    "name": "Meta"
-  },
-  "kimi": {
-    "file": "/img/logos/kimi.jpg",
-    "name": "Kimi"
-  },
-  "xai": {
-    "file": "/img/logos/spacexai.svg",
-    "name": "SpaceXAI"
-  },
-  "alibaba": {
-    "file": "/img/logos/alibaba_small.svg",
-    "name": "Alibaba"
-  },
-  "deepseek": {
-    "file": "/img/logos/deepseek_small.svg",
-    "name": "DeepSeek"
-  },
-  "zai": {
-    "file": "/img/logos/zai_small.svg",
-    "name": "Z AI"
   },
   "xiaomi": {
     "file": "/img/logos/xiaomi_small.svg",
     "name": "Xiaomi"
   },
-  "inclusionai": {
-    "file": "/img/logos/inclusionai_small.jpg",
-    "name": "InclusionAI"
+  "china-mobile": {
+    "file": "/img/logos/china-mobile.png",
+    "name": "China Mobile"
   },
-  "minimax": {
-    "file": "/img/logos/minimax_small.svg",
-    "name": "MiniMax"
+  "openai": {
+    "file": "/img/logos/openai_small.svg",
+    "name": "OpenAI"
   },
-  "stepfun": {
-    "file": "/img/logos/stepfun_small.svg",
-    "name": "StepFun"
+  "inception": {
+    "file": "/img/logos/inceptionlabs_small.svg",
+    "name": "Inception"
+  },
+  "alibaba": {
+    "file": "/img/logos/alibaba_small.svg",
+    "name": "Alibaba"
+  },
+  "amazon": {
+    "file": "/img/logos/aws_small.svg",
+    "name": "Amazon"
+  },
+  "anthropic": {
+    "file": "/img/logos/anthropic_small.svg",
+    "name": "Anthropic"
+  },
+  "perplexity": {
+    "file": "/img/logos/perplexity_small.png",
+    "name": "Perplexity"
+  },
+  "spacexai": {
+    "file": "/img/logos/spacexai.svg",
+    "name": "SpaceXAI"
+  },
+  "meta": {
+    "file": "/img/logos/meta_small.svg",
+    "name": "Meta"
   },
   "mistral": {
     "file": "/img/logos/mistral_small.png",
     "name": "Mistral"
   },
-  "nanbeige": {
-    "file": "/img/logos/nanbeige_small.png",
-    "name": "Nanbeige"
-  },
-  "ifm": {
-    "file": "/img/logos/ifm_small.svg",
-    "name": "Institute of Foundation Models"
-  },
-  "reflection": {
-    "file": "/img/logos/reflection.svg",
-    "name": "Reflection"
-  },
-  "nvidia": {
-    "file": "/img/logos/nvidia_small.svg",
-    "name": "NVIDIA"
-  },
-  "thinking-machines": {
-    "file": "/img/logos/thinking-machines.svg",
-    "name": "Thinking Machines"
-  },
-  "cohere": {
-    "file": "/img/logos/cohere_small.svg",
-    "name": "Cohere"
-  },
-  "ibm": {
-    "file": "/img/logos/ibm_small.svg",
-    "name": "IBM"
-  },
-  "agnes-ai": {
-    "file": "/img/logos/sapiens.svg",
-    "name": "Sapiens AI"
-  },
-  "swiss-ai-initiative": {
-    "file": "/img/logos/swiss-ai-initiative_small.png",
-    "name": "Swiss AI Initiative"
+  "deepseek": {
+    "file": "/img/logos/deepseek_small.svg",
+    "name": "DeepSeek"
   },
   "apodex": {
     "file": "/img/logos/apodex.svg",
     "name": "Apodex"
   },
-  "servicenow": {
-    "file": "/img/logos/servicenow_small.svg",
-    "name": "ServiceNow"
+  "stepfun": {
+    "file": "/img/logos/stepfun_small.svg",
+    "name": "StepFun"
   },
-  "snowflake": {
-    "file": "/img/logos/snowflake_small.svg",
-    "name": "Snowflake"
+  "ibm": {
+    "file": "/img/logos/ibm_small.svg",
+    "name": "IBM"
   },
-  "celeris": {
-    "file": "/img/logos/celeris.svg",
-    "name": "Celeris"
+  "thinking-machines": {
+    "file": "/img/logos/thinking-machines.svg",
+    "name": "Thinking Machines"
   },
-  "deepcogito": {
-    "file": "/img/logos/deepcogito_small.png",
-    "name": "Deep Cogito"
+  "kimi": {
+    "file": "/img/logos/kimi.jpg",
+    "name": "Kimi"
+  },
+  "liquid-ai": {
+    "file": "/img/logos/liquidai_small.svg",
+    "name": "Liquid AI"
+  },
+  "institute-of-foundation-models": {
+    "file": "/img/logos/ifm_small.svg",
+    "name": "Institute of Foundation Models"
+  },
+  "minimax": {
+    "file": "/img/logos/minimax_small.svg",
+    "name": "MiniMax"
+  },
+  "inclusionai": {
+    "file": "/img/logos/inclusionai_small.jpg",
+    "name": "InclusionAI"
+  },
+  "upstage": {
+    "file": "/img/logos/upstage_small.svg",
+    "name": "Upstage"
+  },
+  "lg-ai-research": {
+    "file": "/img/logos/lg_small.png",
+    "name": "LG AI Research"
+  },
+  "nvidia": {
+    "file": "/img/logos/nvidia_small.svg",
+    "name": "NVIDIA"
   },
   "databricks": {
     "file": "/img/logos/databricks_small.png",
@@ -126,125 +118,133 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/nousresearch_small.jpg",
     "name": "Nous Research"
   },
-  "bytedance_seed": {
-    "file": "/img/logos/bytedance_small.svg",
-    "name": "ByteDance Seed"
+  "cohere": {
+    "file": "/img/logos/cohere_small.svg",
+    "name": "Cohere"
   },
-  "baidu": {
-    "file": "/img/logos/baidu_small.svg",
-    "name": "Baidu"
+  "microsoft": {
+    "file": "/img/logos/microsoft_small.svg",
+    "name": "Microsoft"
   },
-  "lg": {
-    "file": "/img/logos/lg_small.png",
-    "name": "LG AI Research"
-  },
-  "tii-uae": {
-    "file": "/img/logos/tii_small.svg",
-    "name": "TII UAE"
-  },
-  "ai9star": {
+  "ai9stars": {
     "file": "/img/logos/ai9stars.svg",
     "name": "AI9Stars"
   },
-  "tencent": {
-    "file": "/img/logos/tencent_small.svg",
-    "name": "Tencent"
+  "allen-institute-for-ai": {
+    "file": "/img/logos/ai2_small.svg",
+    "name": "Allen Institute for AI"
   },
   "naver": {
     "file": "/img/logos/naver_small.webp",
     "name": "Naver"
   },
-  "multiversecomputing": {
+  "multiverse-computing": {
     "file": "/img/logos/multiversecomputing_small.svg",
     "name": "Multiverse Computing"
-  },
-  "prime-intellect": {
-    "file": "/img/logos/prime-intellect_small.svg",
-    "name": "Prime Intellect"
-  },
-  "ai21-labs": {
-    "file": "/img/logos/ai21_small.svg",
-    "name": "AI21 Labs"
-  },
-  "china-mobile": {
-    "file": "/img/logos/china-mobile.png",
-    "name": "China Mobile"
-  },
-  "kwaikat": {
-    "file": "/img/logos/kwaikat_small.svg",
-    "name": "KwaiKAT"
-  },
-  "liquidai": {
-    "file": "/img/logos/liquidai_small.svg",
-    "name": "Liquid AI"
-  },
-  "ai2": {
-    "file": "/img/logos/ai2_small.svg",
-    "name": "Allen Institute for AI"
-  },
-  "longcat": {
-    "file": "/img/logos/longcat_small.svg",
-    "name": "LongCat"
-  },
-  "inception": {
-    "file": "/img/logos/inceptionlabs_small.svg",
-    "name": "Inception"
-  },
-  "korea-telecom": {
-    "file": "/img/logos/korea-telecom_small.png",
-    "name": "Korea Telecom"
-  },
-  "openbmb": {
-    "file": "/img/logos/openbmb_small.svg",
-    "name": "OpenBMB"
-  },
-  "motif-technologies": {
-    "file": "/img/logos/motif_small.svg",
-    "name": "Motif Technologies"
-  },
-  "nex": {
-    "file": "/img/logos/nex_small.svg",
-    "name": "Nex AGI"
-  },
-  "aws": {
-    "file": "/img/logos/aws_small.svg",
-    "name": "Amazon"
-  },
-  "openchat": {
-    "file": "/img/logos/openchat_small.png",
-    "name": "OpenChat"
-  },
-  "azure": {
-    "file": "/img/logos/microsoft_small.svg",
-    "name": "Microsoft"
-  },
-  "perplexity": {
-    "file": "/img/logos/perplexity_small.png",
-    "name": "Perplexity"
-  },
-  "reka-ai": {
-    "file": "/img/logos/reka_small.svg",
-    "name": "Reka AI"
   },
   "sarvam": {
     "file": "/img/logos/sarvam.svg",
     "name": "Sarvam"
   },
-  "upstage": {
-    "file": "/img/logos/upstage_small.svg",
-    "name": "Upstage"
+  "prime-intellect": {
+    "file": "/img/logos/prime-intellect_small.svg",
+    "name": "Prime Intellect"
   },
-  "trillionlabs": {
+  "nex-agi": {
+    "file": "/img/logos/nex_small.svg",
+    "name": "Nex AGI"
+  },
+  "openbmb": {
+    "file": "/img/logos/openbmb_small.svg",
+    "name": "OpenBMB"
+  },
+  "swiss-ai-initiative": {
+    "file": "/img/logos/swiss-ai-initiative_small.png",
+    "name": "Swiss AI Initiative"
+  },
+  "bytedance-seed": {
+    "file": "/img/logos/bytedance_small.svg",
+    "name": "ByteDance Seed"
+  },
+  "ai21-labs": {
+    "file": "/img/logos/ai21_small.svg",
+    "name": "AI21 Labs"
+  },
+  "longcat": {
+    "file": "/img/logos/longcat_small.svg",
+    "name": "LongCat"
+  },
+  "trillion-labs": {
     "file": "/img/logos/trillionlabs_small.svg",
     "name": "Trillion Labs"
   },
-  "arcee": {
+  "motif-technologies": {
+    "file": "/img/logos/motif_small.svg",
+    "name": "Motif Technologies"
+  },
+  "nanbeige": {
+    "file": "/img/logos/nanbeige_small.png",
+    "name": "Nanbeige"
+  },
+  "celeris": {
+    "file": "/img/logos/celeris.svg",
+    "name": "Celeris"
+  },
+  "tencent": {
+    "file": "/img/logos/tencent_small.svg",
+    "name": "Tencent"
+  },
+  "baidu": {
+    "file": "/img/logos/baidu_small.svg",
+    "name": "Baidu"
+  },
+  "servicenow": {
+    "file": "/img/logos/servicenow_small.svg",
+    "name": "ServiceNow"
+  },
+  "reka-ai": {
+    "file": "/img/logos/reka_small.svg",
+    "name": "Reka AI"
+  },
+  "snowflake": {
+    "file": "/img/logos/snowflake_small.svg",
+    "name": "Snowflake"
+  },
+  "arcee-ai": {
     "file": "/img/logos/arcee_small.svg",
     "name": "Arcee AI"
+  },
+  "tii-uae": {
+    "file": "/img/logos/tii_small.svg",
+    "name": "TII UAE"
+  },
+  "korea-telecom": {
+    "file": "/img/logos/korea-telecom_small.png",
+    "name": "Korea Telecom"
+  },
+  "deep-cogito": {
+    "file": "/img/logos/deepcogito_small.png",
+    "name": "Deep Cogito"
+  },
+  "openchat": {
+    "file": "/img/logos/openchat_small.png",
+    "name": "OpenChat"
+  },
+  "sapiens-ai": {
+    "file": "/img/logos/sapiens.svg",
+    "name": "Sapiens AI"
+  },
+  "kwaikat": {
+    "file": "/img/logos/kwaikat_small.svg",
+    "name": "KwaiKAT"
   },
   "microsoft-ai": {
     "file": "/img/logos/microsoft-ai.svg",
     "name": "Microsoft AI"
+  },
+  "xai": {
+    "file": "/img/logos/spacexai.svg",
+    "name": "xAI"
   },
   "reve": {
     "file": "/img/logos/reve.svg",
@@ -273,6 +273,10 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
   "runway": {
     "file": "/img/logos/runway.svg",
     "name": "Runway"
+  },
+  "zai": {
+    "file": "/img/logos/zai_small.svg",
+    "name": "Zai"
   },
   "pixverse": {
     "file": "/img/logos/pixverse.svg",

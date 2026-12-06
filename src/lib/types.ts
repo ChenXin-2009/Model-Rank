@@ -3,29 +3,21 @@ export interface Creator {
   id: string
   name: string
   slug: string
+  /** 上游提供的 logo 文件名，优先用于图标匹配 */
+  logo?: string | null
 }
 
-/** 全部评测字段，值为 null 表示未参评 */
+/** 评测字段口径统一为 Artificial Analysis 当前对外发布的评测项 */
 export interface Evaluations {
   artificial_analysis_intelligence_index: number | null
-  artificial_analysis_coding_index: number | null
-  artificial_analysis_math_index: number | null
   artificial_analysis_agentic_index: number | null
-  mmlu_pro: number | null
   gpqa: number | null
   hle: number | null
-  livecodebench: number | null
   scicode: number | null
-  math_500: number | null
-  aime: number | null
-  aime_25: number | null
   ifbench: number | null
   lcr: number | null
   terminalbench_hard: number | null
-  terminalbench_v2_1: number | null
   tau2: number | null
-  tau_banking: number | null
-  /** 以下为 Artificial Analysis 新版榜单公开的评测 */
   aa_omniscience: number | null
   critpt: number | null
   mmmu_pro: number | null
