@@ -116,6 +116,61 @@ export function mapArenaModel(raw, fallbackRank = null) {
   }
 }
 
+/** 从官方 Data API 生成的公开 Markdown 表格解析完整模型列表（无 key 时的最新模型来源） */
+export function parseModelsTable(markdown) {
+  const lines = String(markdown ?? "").split(/\r?\n/)
+  const cells = (line) => line.split("|").slice(1, -1).map((c) => c.trim())
+  const headerIdx = lines.findIndex(
+    (line) => /^\|/.test(line) && line.includes("| slug |") && line.includes("release_date"),
+  )
+  if (headerIdx < 0) return []
+
+  const header = cells(lines[headerIdx])
+  const idx = Object.fromEntries(header.map((name, i) => [name, i]))
+  const pick = (row, key) => row[idx[key]] ?? ""
+  const num = (value) => {
+    if (value === "" || value == null) return null
+    const n = Number(value)
+    return Number.isFinite(n) ? n : null
+  }
+
+  const rows = []
+  for (const line of lines.slice(headerIdx + 1)) {
+    if (!/^\|/.test(line)) continue
+    const row = cells(line)
+    if (row.length !== header.length || row.every((c) => /^-+$/.test(c) || c === "")) continue
+    const name = pick(row, "name")
+    const slug = pick(row, "slug")
+    if (!name || !slug) continue
+    const date = pick(row, "release_date")
+    rows.push({
+      id: pick(row, "id") || slug,
+      name,
+      slug,
+      release_date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "",
+      model_creator: {
+        id: pick(row, "creator.id") || null,
+        name: pick(row, "creator.name") || "Unknown",
+      },
+      evaluations: {
+        artificial_analysis_intelligence_index: num(pick(row, "evaluations.artificial_analysis_intelligence_index")),
+        artificial_analysis_agentic_index: num(pick(row, "evaluations.artificial_analysis_agentic_index")),
+      },
+      pricing: {
+        price_1m_input_tokens: num(pick(row, "pricing.price_1m_input_tokens")),
+        price_1m_output_tokens: num(pick(row, "pricing.price_1m_output_tokens")),
+        price_1m_cache_hit_tokens: num(pick(row, "pricing.price_1m_cache_hit_tokens")),
+      },
+      performance: {
+        median_output_tokens_per_second: num(pick(row, "performance.median_output_tokens_per_second")),
+        median_time_to_first_token_seconds: num(pick(row, "performance.median_time_to_first_token_seconds")),
+        median_time_to_first_answer_token_seconds: num(pick(row, "performance.median_time_to_first_answer_token_seconds")),
+      },
+    })
+  }
+  return rows
+}
+
 /** 从 aa-leaderboards 的公开 Markdown 表格解析 slug -> 上线日期 */
 export function parseReleaseDates(markdown) {
   const lines = String(markdown ?? "").split(/\r?\n/)
@@ -163,6 +218,9 @@ export function enrichTextModels(primary, extra) {
     return {
       ...m,
       release_date: m.release_date || e.release_date,
+      model_creator: e.model_creator?.logo && !m.model_creator?.logo
+        ? { ...m.model_creator, logo: e.model_creator.logo }
+        : m.model_creator,
       evaluations: { ...(e.evaluations ?? {}), ...(m.evaluations ?? {}) },
       pricing: {
         price_1m_blended_3_to_1: p.price_1m_blended_3_to_1 ?? ep.price_1m_blended_3_to_1 ?? null,

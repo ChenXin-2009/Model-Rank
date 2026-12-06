@@ -32,7 +32,7 @@ export default function HomeClient({ data }: { data: HomeData }) {
 
   const activeSource = active === "text" ? data.sources.models : data.sources[active]
   const fallbackLabel = active === "text"
-    ? "Artificial Analysis（LLM Rank 快照）"
+    ? "Artificial Analysis（官方 Data API）"
     : ARENA_TABS.find((t) => t.key === active)?.source ?? active
   const sourceLabel = activeSource?.label ?? fallbackLabel
   const sourceDate = activeSource?.date ?? data.date
@@ -81,8 +81,8 @@ export default function HomeClient({ data }: { data: HomeData }) {
             <strong>{sourceLabel}</strong>
             {active === "text" ? " · 综合评测与价格" : " · 用户盲测 Elo"}
             {" · 数据日期 "}{sourceDate ?? "—"}
-            {olderThanLatest && activeSource?.source === "llmrank" && (
-              <span className="warn"> · 上游停更，展示最后可用快照</span>
+            {olderThanLatest && (
+              <span className="warn"> · 该来源暂无更新，展示最后可用快照</span>
             )}
           </span>
         </div>

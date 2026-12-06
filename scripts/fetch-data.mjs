@@ -7,11 +7,10 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import {
-  applyReleaseDates,
   enrichTextModels,
   mapArenaModel,
   mapTextModel,
-  parseReleaseDates,
+  parseModelsTable,
 } from "./lib/aa-mapping.mjs"
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
@@ -25,14 +24,15 @@ const AA_KEY = (process.env.AA_API_KEY ?? "").trim()
 const MIRROR_REPO = "Maicarons/artificial-analysis-leaderboards"
 const MIRROR_BASE = `https://raw.githubusercontent.com/${MIRROR_REPO}/main/data`
 const MIRROR_URL = `https://github.com/${MIRROR_REPO}`
-// 由官方 API 生成的公开表格，用来补镜像快照缺失的上线日期（镜像页面不返回该字段）
-const RELEASE_TABLE_URL = "https://raw.githubusercontent.com/garo-pro/aa-leaderboards/main/tables/llms.md"
+// 由官方 API Free tier 生成的公开表格：包含镜像页面缺失的新模型、指数、价格与上线日期
+const MODELS_TABLE_URL = "https://raw.githubusercontent.com/garo-pro/aa-leaderboards/main/tables/llms.md"
 
 const LOOKBACK_DAYS = Math.max(1, Number(process.env.SNAPSHOT_LOOKBACK_DAYS) || 7)
 const MAX_API_PAGES = 20
 
 const API_LABEL = "Artificial Analysis（官方 Data API v2）"
 const MIRROR_LABEL = "Artificial Analysis（每日镜像）"
+const TABLE_LABEL = "Artificial Analysis（官方 API 表格快照）"
 
 function todayStr(offset = 0) {
   const d = new Date()
@@ -192,14 +192,18 @@ async function fetchMirror(manualDate) {
   return out.models.length || out.tts.length ? out : null
 }
 
-/** 公开表格里的 release_date；失败时返回 null，不影响主流程 */
-async function fetchReleaseDates() {
+/** 官方 API 生成的公开表格：无 key 时作为最新模型列表，有 key 时用于补齐缺失型号 */
+async function fetchModelsTable() {
   try {
-    const dates = parseReleaseDates(await fetchText(RELEASE_TABLE_URL))
-    console.log(`[fetch] release dates from public table (${dates.size})`)
-    return dates.size ? dates : null
+    const md = await fetchText(MODELS_TABLE_URL)
+    const models = parseModelsTable(md).map(mapTextModel).filter(Boolean)
+    const match = md.match(/Fetched at:\s*(\d{4}-\d{2}-\d{2})/)
+    const date = match?.[1] ?? models.map((m) => m.release_date).filter(Boolean).sort().at(-1) ?? ""
+    if (!models.length) throw new Error("empty table")
+    console.log(`[fetch] official API table models OK (${models.length}, ${date || "n/a"})`)
+    return { models, date }
   } catch (e) {
-    console.log(`[fetch] release dates table unavailable: ${e.message}`)
+    console.log(`[fetch] official API table unavailable: ${e.message}`)
     return null
   }
 }
@@ -266,29 +270,22 @@ async function fetchSnapshot() {
       console.warn(`[fetch] official API TTS FAILED, falling back to mirror: ${e.message}`)
     }
   } else if (!AA_KEY && !manualDate) {
-    console.log("[fetch] AA_API_KEY not set; using mirror snapshot only")
+    console.log("[fetch] AA_API_KEY not set; using official API table + mirror snapshots")
   }
 
   const mirror = await fetchMirror(manualDate)
-  const releaseDates = await fetchReleaseDates()
+  const table = manualDate ? null : await fetchModelsTable()
+  const primaryModels = apiModels ?? table?.models ?? null
   const summary = { date: "", files: {}, sources: {} }
 
-  if (apiModels) {
-    const models = mirror?.models?.length ? enrichTextModels(apiModels, mirror.models) : apiModels
-    const modelSource = {
-      source: "artificial-analysis",
-      label: API_LABEL,
-      date: todayStr(),
-      url: `${AA_BASE}${AA_LANGUAGE_PATH}`,
-    }
+  if (primaryModels?.length) {
+    const models = mirror?.models?.length ? enrichTextModels(primaryModels, mirror.models) : primaryModels
+    const modelSource = apiModels
+      ? { source: "artificial-analysis", label: API_LABEL, date: todayStr(), url: `${AA_BASE}${AA_LANGUAGE_PATH}` }
+      : { source: "artificial-analysis-table", label: TABLE_LABEL, date: table.date || todayStr(), url: MODELS_TABLE_URL }
     if (mirror?.models?.length) {
       modelSource.enrichedBy = MIRROR_URL
       console.log(`[fetch] enriched ${models.length} models with mirror evaluations (${mirror.originalDate})`)
-    }
-    const filledDates = applyReleaseDates(models, releaseDates)
-    if (filledDates) {
-      modelSource.releaseDatesFrom = RELEASE_TABLE_URL
-      console.log(`[fetch] filled ${filledDates} release dates`)
     }
     writeSnapshot("models", models, modelSource)
     summary.files.models = models.length
@@ -306,11 +303,6 @@ async function fetchSnapshot() {
       label: MIRROR_LABEL,
       date: mirror.originalDate,
       url: `${MIRROR_BASE}/${mirror.date}/llms.json`,
-    }
-    const filledDates = applyReleaseDates(mirror.models, releaseDates)
-    if (filledDates) {
-      modelSource.releaseDatesFrom = RELEASE_TABLE_URL
-      console.log(`[fetch] filled ${filledDates} release dates`)
     }
     writeSnapshot("models", mirror.models, modelSource)
     summary.files.models = mirror.models.length

@@ -58,7 +58,7 @@ export interface ArenaModel {
 }
 
 export interface SourceMeta {
-  /** 数据源标识，例如 llmrank / lmarena */
+  /** 数据源标识，例如 artificial-analysis / lmarena */
   source: string
   /** 展示名称 */
   label: string

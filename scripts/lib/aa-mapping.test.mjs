@@ -6,6 +6,7 @@ import {
   mapArenaModel,
   mapEvaluations,
   mapTextModel,
+  parseModelsTable,
   parseReleaseDates,
   slugify,
 } from "./aa-mapping.mjs"
@@ -108,6 +109,23 @@ test("镜像补全官方接口缺失列，官方数值优先", () => {
   assert.equal(merged[0].evaluations.lcr, 0.6)
   assert.equal(merged[0].pricing.price_1m_blended_3_to_1, 3.5)
   assert.equal(merged[0].release_date, "2026-11-09")
+})
+
+test("官方 API 表格解析出完整模型（含最新模型与价格）", () => {
+  const md = [
+    "| id | name | slug | release_date | creator.id | creator.name | evaluations.artificial_analysis_intelligence_index | pricing.price_1m_input_tokens | pricing.price_1m_output_tokens | performance.median_output_tokens_per_second |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    "| a1 | MiniMax-M4 | minimax-m4 | 2026-12-03 | c1 | MiniMax | 47 | 0.8 | 3.1 | 145 |",
+    "| a2 | Old Model | old-model |  | c2 | Vendor |  |  |  |  |",
+  ].join("\n")
+  const rows = parseModelsTable(md).map(mapTextModel).filter(Boolean)
+  assert.equal(rows.length, 2)
+  assert.equal(rows[0].slug, "minimax-m4")
+  assert.equal(rows[0].release_date, "2026-12-03")
+  assert.equal(rows[0].evaluations.artificial_analysis_intelligence_index, 47)
+  assert.equal(rows[0].pricing.price_1m_output_tokens, 3.1)
+  assert.equal(rows[0].median_output_tokens_per_second, 145)
+  assert.equal(rows[1].release_date, "")
 })
 
 test("Markdown 表格解析上线日期并回填", () => {

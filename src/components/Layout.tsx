@@ -34,7 +34,7 @@ export function Footer({ exchange }: { exchange: ExchangeInfo }) {
           <div>
             <p>
               数据来源：文本与语音评测 <a href="https://artificialanalysis.ai" target="_blank" rel="noreferrer">Artificial Analysis</a>
-              （经 <a href="https://llmrank.cn" target="_blank" rel="noreferrer">LLM Rank</a> 快照）· Arena 榜单{" "}
+              （官方 Data API 与每日镜像）· Arena 榜单{" "}
               <a href="https://lmarena.ai" target="_blank" rel="noreferrer">LMArena</a>（
               <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" target="_blank" rel="noreferrer">CC BY 4.0</a>）
             </p>

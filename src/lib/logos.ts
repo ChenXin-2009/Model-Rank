@@ -26,6 +26,10 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/openai_small.svg",
     "name": "OpenAI"
   },
+  "minimax": {
+    "file": "/img/logos/minimax_small.svg",
+    "name": "MiniMax"
+  },
   "inception": {
     "file": "/img/logos/inceptionlabs_small.svg",
     "name": "Inception"
@@ -70,9 +74,17 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/stepfun_small.svg",
     "name": "StepFun"
   },
+  "nvidia": {
+    "file": "/img/logos/nvidia_small.svg",
+    "name": "NVIDIA"
+  },
   "ibm": {
     "file": "/img/logos/ibm_small.svg",
     "name": "IBM"
+  },
+  "baidu": {
+    "file": "/img/logos/baidu_small.svg",
+    "name": "Baidu"
   },
   "thinking-machines": {
     "file": "/img/logos/thinking-machines.svg",
@@ -90,10 +102,6 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/ifm_small.svg",
     "name": "Institute of Foundation Models"
   },
-  "minimax": {
-    "file": "/img/logos/minimax_small.svg",
-    "name": "MiniMax"
-  },
   "inclusionai": {
     "file": "/img/logos/inclusionai_small.jpg",
     "name": "InclusionAI"
@@ -102,13 +110,13 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/upstage_small.svg",
     "name": "Upstage"
   },
+  "multiverse-computing": {
+    "file": "/img/logos/multiversecomputing_small.svg",
+    "name": "Multiverse Computing"
+  },
   "lg-ai-research": {
     "file": "/img/logos/lg_small.png",
     "name": "LG AI Research"
-  },
-  "nvidia": {
-    "file": "/img/logos/nvidia_small.svg",
-    "name": "NVIDIA"
   },
   "databricks": {
     "file": "/img/logos/databricks_small.png",
@@ -138,10 +146,6 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/naver_small.webp",
     "name": "Naver"
   },
-  "multiverse-computing": {
-    "file": "/img/logos/multiversecomputing_small.svg",
-    "name": "Multiverse Computing"
-  },
   "sarvam": {
     "file": "/img/logos/sarvam.svg",
     "name": "Sarvam"
@@ -161,6 +165,10 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
   "swiss-ai-initiative": {
     "file": "/img/logos/swiss-ai-initiative_small.png",
     "name": "Swiss AI Initiative"
+  },
+  "nanbeige": {
+    "file": "/img/logos/nanbeige_small.png",
+    "name": "Nanbeige"
   },
   "bytedance-seed": {
     "file": "/img/logos/bytedance_small.svg",
@@ -182,9 +190,9 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/motif_small.svg",
     "name": "Motif Technologies"
   },
-  "nanbeige": {
-    "file": "/img/logos/nanbeige_small.png",
-    "name": "Nanbeige"
+  "reflection": {
+    "file": "/img/logos/reflection.svg",
+    "name": "Reflection"
   },
   "celeris": {
     "file": "/img/logos/celeris.svg",
@@ -194,13 +202,13 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/sktelecom.svg",
     "name": "SK Telecom"
   },
+  "korea-telecom": {
+    "file": "/img/logos/korea-telecom_small.png",
+    "name": "Korea Telecom"
+  },
   "tencent": {
     "file": "/img/logos/tencent_small.svg",
     "name": "Tencent"
-  },
-  "baidu": {
-    "file": "/img/logos/baidu_small.svg",
-    "name": "Baidu"
   },
   "servicenow": {
     "file": "/img/logos/servicenow_small.svg",
@@ -222,9 +230,9 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/tii_small.svg",
     "name": "TII UAE"
   },
-  "korea-telecom": {
-    "file": "/img/logos/korea-telecom_small.png",
-    "name": "Korea Telecom"
+  "sapiens-ai": {
+    "file": "/img/logos/sapiens.svg",
+    "name": "Sapiens AI"
   },
   "deep-cogito": {
     "file": "/img/logos/deepcogito_small.png",
@@ -233,10 +241,6 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
   "openchat": {
     "file": "/img/logos/openchat_small.png",
     "name": "OpenChat"
-  },
-  "sapiens-ai": {
-    "file": "/img/logos/sapiens.svg",
-    "name": "Sapiens AI"
   },
   "kwaikat": {
     "file": "/img/logos/kwaikat_small.svg",
