@@ -190,6 +190,10 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/celeris.svg",
     "name": "Celeris"
   },
+  "sk-telecom": {
+    "file": "/img/logos/sktelecom.svg",
+    "name": "SK Telecom"
+  },
   "tencent": {
     "file": "/img/logos/tencent_small.svg",
     "name": "Tencent"
@@ -289,5 +293,93 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
   "genmo": {
     "file": "/img/logos/genmo.png",
     "name": "Genmo"
+  },
+  "elevenlabs": {
+    "file": "/img/logos/elevenlabs.svg",
+    "name": "ElevenLabs"
+  },
+  "cartesia": {
+    "file": "/img/logos/cartesia.svg",
+    "name": "Cartesia"
+  },
+  "inworld": {
+    "file": "/img/logos/inworld.svg",
+    "name": "Inworld"
+  },
+  "speechifyai": {
+    "file": "/img/logos/speechifyai.svg",
+    "name": "SpeechifyAI"
+  },
+  "breezeblue": {
+    "file": "/img/logos/breezeblue.jpg",
+    "name": "BreezeBlue"
+  },
+  "assemblyai": {
+    "file": "/img/logos/assemblyai.png",
+    "name": "AssemblyAI"
+  },
+  "soniox": {
+    "file": "/img/logos/soniox.svg",
+    "name": "Soniox"
+  },
+  "gradium": {
+    "file": "/img/logos/gradium.svg",
+    "name": "Gradium"
+  },
+  "async": {
+    "file": "/img/logos/async.jpg",
+    "name": "async"
+  },
+  "rime": {
+    "file": "/img/logos/rime.svg",
+    "name": "Rime"
+  },
+  "hithink": {
+    "file": "/img/logos/hithink.svg",
+    "name": "Hithink"
+  },
+  "kokoro": {
+    "file": "/img/logos/kokoro.jpg",
+    "name": "Kokoro"
+  },
+  "deepgram": {
+    "file": "/img/logos/deepgram.svg",
+    "name": "Deepgram"
+  },
+  "krafton": {
+    "file": "/img/logos/krafton.svg",
+    "name": "Krafton"
+  },
+  "zyphra": {
+    "file": "/img/logos/zyphra.svg",
+    "name": "Zyphra"
+  },
+  "openvoice": {
+    "file": "/img/logos/openvoice.svg",
+    "name": "OpenVoice"
+  },
+  "neuphonic": {
+    "file": "/img/logos/neuphonic.svg",
+    "name": "Neuphonic"
+  },
+  "kugelaudio": {
+    "file": "/img/logos/kugelaudio.svg",
+    "name": "KugelAudio"
+  },
+  "coqui": {
+    "file": "/img/logos/coqui.png",
+    "name": "Coqui"
+  },
+  "styletts": {
+    "file": "/img/logos/styletts.png",
+    "name": "StyleTTS"
+  },
+  "noiz": {
+    "file": "/img/logos/noiz.svg",
+    "name": "Noiz"
+  },
+  "metavoice": {
+    "file": "/img/logos/metavoice.png",
+    "name": "MetaVoice"
   }
 }
