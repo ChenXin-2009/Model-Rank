@@ -107,7 +107,8 @@ test("镜像补全官方接口缺失列，官方数值优先", () => {
   assert.equal(merged[0].evaluations.artificial_analysis_intelligence_index, 70)
   assert.equal(merged[0].evaluations.hle, 0.3)
   assert.equal(merged[0].evaluations.lcr, 0.6)
-  assert.equal(merged[0].pricing.price_1m_blended_3_to_1, 3.5)
+  // 主源已按 3:1 现算出 8（4*0.75 + 20*0.25），优先于镜像的 3.5
+  assert.equal(merged[0].pricing.price_1m_blended_3_to_1, 8)
   assert.equal(merged[0].release_date, "2026-11-09")
 })
 
@@ -124,6 +125,8 @@ test("官方 API 表格解析出完整模型（含最新模型与价格）", () 
   assert.equal(rows[0].release_date, "2026-12-03")
   assert.equal(rows[0].evaluations.artificial_analysis_intelligence_index, 47)
   assert.equal(rows[0].pricing.price_1m_output_tokens, 3.1)
+  // 0.8 * 0.75 + 3.1 * 0.25 = 1.375 -> 1.38
+  assert.equal(rows[0].pricing.price_1m_blended_3_to_1, 1.38)
   assert.equal(rows[0].median_output_tokens_per_second, 145)
   assert.equal(rows[1].release_date, "")
 })

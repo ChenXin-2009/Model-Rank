@@ -66,6 +66,13 @@ export function mapTextModel(raw) {
 
   const pricing = raw?.pricing ?? {}
   const speed = raw?.performance ?? raw?.speed ?? {}
+  const input = num(pricing.price_1m_input_tokens)
+  const output = num(pricing.price_1m_output_tokens)
+  // 表格快照没有 blended 字段；按 AA 的 3:1 口径（输入 75% + 输出 25%）现算，
+  // 否则最新模型会因缺少综合价格而被散点图过滤掉
+  const blended = num(pricing.price_1m_blended_3_to_1) ?? (
+    input !== null && output !== null ? Math.round((input * 0.75 + output * 0.25) * 100) / 100 : null
+  )
 
   return {
     id: text(raw?.id) || slugify(name),
@@ -75,9 +82,9 @@ export function mapTextModel(raw) {
     model_creator: mapCreator(raw?.model_creator ?? raw?.creator, name),
     evaluations: mapEvaluations(raw?.evaluations),
     pricing: {
-      price_1m_blended_3_to_1: num(pricing.price_1m_blended_3_to_1),
-      price_1m_input_tokens: num(pricing.price_1m_input_tokens),
-      price_1m_output_tokens: num(pricing.price_1m_output_tokens),
+      price_1m_blended_3_to_1: blended,
+      price_1m_input_tokens: input,
+      price_1m_output_tokens: output,
     },
     median_output_tokens_per_second: num(
       speed.median_output_tokens_per_second ?? speed.output_tokens_per_second,
