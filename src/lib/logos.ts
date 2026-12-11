@@ -114,6 +114,10 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/multiversecomputing_small.svg",
     "name": "Multiverse Computing"
   },
+  "microsoft": {
+    "file": "/img/logos/microsoft_small.svg",
+    "name": "Microsoft"
+  },
   "lg-ai-research": {
     "file": "/img/logos/lg_small.png",
     "name": "LG AI Research"
@@ -129,10 +133,6 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
   "cohere": {
     "file": "/img/logos/cohere_small.svg",
     "name": "Cohere"
-  },
-  "microsoft": {
-    "file": "/img/logos/microsoft_small.svg",
-    "name": "Microsoft"
   },
   "ai9stars": {
     "file": "/img/logos/ai9stars.svg",
