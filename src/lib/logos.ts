@@ -154,9 +154,9 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/prime-intellect_small.svg",
     "name": "Prime Intellect"
   },
-  "nex-agi": {
-    "file": "/img/logos/nex_small.svg",
-    "name": "Nex AGI"
+  "shanghai-innovation-institute": {
+    "file": "/img/logos/nex.svg",
+    "name": "Shanghai Innovation Institute"
   },
   "openbmb": {
     "file": "/img/logos/openbmb_small.svg",
