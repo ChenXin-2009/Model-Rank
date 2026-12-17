@@ -3,9 +3,9 @@
   "files": {
     "models": 801,
     "text-to-speech": 103,
-    "text-to-image": 89,
-    "text-to-video": 51,
-    "image-to-video": 51
+    "text-to-image": 90,
+    "text-to-video": 52,
+    "image-to-video": 52
   },
   "sources": {
     "models": {
@@ -24,19 +24,19 @@
     "text-to-image": {
       "source": "lmarena",
       "label": "LMArena",
-      "date": "2026-12-08",
+      "date": "2026-12-16",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     },
     "text-to-video": {
       "source": "lmarena",
       "label": "LMArena",
-      "date": "2026-11-30",
+      "date": "2026-12-16",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     },
     "image-to-video": {
       "source": "lmarena",
       "label": "LMArena",
-      "date": "2026-11-30",
+      "date": "2026-12-16",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     }
   }
