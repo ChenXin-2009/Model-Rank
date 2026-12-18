@@ -8,7 +8,7 @@ export interface CreatorLogoInfo {
 export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
   "z-ai": {
     "file": "/img/logos/zai_small.svg",
-    "name": "Z AI"
+    "name": "Z.ai"
   },
   "google": {
     "file": "/img/logos/google_small.svg",
