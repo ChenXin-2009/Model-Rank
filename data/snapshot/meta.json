@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "files": {
     "models": 812,
     "text-to-speech": 103,
@@ -11,15 +11,15 @@
     "models": {
       "source": "artificial-analysis-table",
       "label": "Artificial Analysis（官方 API 表格快照）",
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "url": "https://raw.githubusercontent.com/garo-pro/aa-leaderboards/main/tables/llms.md",
       "enrichedBy": "https://github.com/Maicarons/artificial-analysis-leaderboards"
     },
     "text-to-speech": {
       "source": "artificial-analysis-mirror",
       "label": "Artificial Analysis（每日镜像）",
-      "date": "2026-12-18",
-      "url": "https://raw.githubusercontent.com/Maicarons/artificial-analysis-leaderboards/main/data/2026-12-19/text-to-speech.json"
+      "date": "2026-12-19",
+      "url": "https://raw.githubusercontent.com/Maicarons/artificial-analysis-leaderboards/main/data/2026-12-20/text-to-speech.json"
     },
     "text-to-image": {
       "source": "lmarena",
