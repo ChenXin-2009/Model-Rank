@@ -26,6 +26,10 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/openai_small.svg",
     "name": "OpenAI"
   },
+  "meta": {
+    "file": "/img/logos/meta_small.svg",
+    "name": "Meta"
+  },
   "minimax": {
     "file": "/img/logos/minimax_small.svg",
     "name": "MiniMax"
@@ -53,10 +57,6 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
   "spacexai": {
     "file": "/img/logos/spacexai.svg",
     "name": "SpaceXAI"
-  },
-  "meta": {
-    "file": "/img/logos/meta_small.svg",
-    "name": "Meta"
   },
   "mistral": {
     "file": "/img/logos/mistral_small.png",
@@ -193,6 +193,10 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
   "reflection": {
     "file": "/img/logos/reflection.svg",
     "name": "Reflection"
+  },
+  "subquadratic": {
+    "file": "/img/logos/subquadratic.svg",
+    "name": "Subquadratic"
   },
   "celeris": {
     "file": "/img/logos/celeris.svg",
