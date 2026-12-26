@@ -198,6 +198,10 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/subquadratic.svg",
     "name": "Subquadratic"
   },
+  "depthfirst": {
+    "file": "/img/logos/depthfirst.svg",
+    "name": "depthfirst"
+  },
   "celeris": {
     "file": "/img/logos/celeris.svg",
     "name": "Celeris"
