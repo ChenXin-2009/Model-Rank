@@ -46,6 +46,10 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/aws_small.svg",
     "name": "Amazon"
   },
+  "kimi": {
+    "file": "/img/logos/kimi.jpg",
+    "name": "Kimi"
+  },
   "anthropic": {
     "file": "/img/logos/anthropic_small.svg",
     "name": "Anthropic"
@@ -89,10 +93,6 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
   "thinking-machines": {
     "file": "/img/logos/thinking-machines.svg",
     "name": "Thinking Machines"
-  },
-  "kimi": {
-    "file": "/img/logos/kimi.jpg",
-    "name": "Kimi"
   },
   "liquid-ai": {
     "file": "/img/logos/liquidai_small.svg",
