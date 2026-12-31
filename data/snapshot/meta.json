@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "files": {
     "models": 834,
     "text-to-speech": 103,
-    "text-to-image": 90,
+    "text-to-image": 91,
     "text-to-video": 53,
     "image-to-video": 53
   },
@@ -11,20 +11,20 @@
     "models": {
       "source": "artificial-analysis-table",
       "label": "Artificial Analysis（官方 API 表格快照）",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "url": "https://raw.githubusercontent.com/garo-pro/aa-leaderboards/main/tables/llms.md",
       "enrichedBy": "https://github.com/Maicarons/artificial-analysis-leaderboards"
     },
     "text-to-speech": {
       "source": "artificial-analysis-mirror",
       "label": "Artificial Analysis（每日镜像）",
-      "date": "2026-12-28",
-      "url": "https://raw.githubusercontent.com/Maicarons/artificial-analysis-leaderboards/main/data/2026-12-29/text-to-speech.json"
+      "date": "2026-12-29",
+      "url": "https://raw.githubusercontent.com/Maicarons/artificial-analysis-leaderboards/main/data/2026-12-30/text-to-speech.json"
     },
     "text-to-image": {
       "source": "lmarena",
       "label": "LMArena",
-      "date": "2026-12-16",
+      "date": "2026-12-29",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
     },
     "text-to-video": {
