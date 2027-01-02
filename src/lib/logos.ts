@@ -58,9 +58,9 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
     "file": "/img/logos/perplexity_small.png",
     "name": "Perplexity"
   },
-  "spacexai": {
+  "spacex": {
     "file": "/img/logos/spacexai.svg",
-    "name": "SpaceXAI"
+    "name": "SpaceX"
   },
   "mistral": {
     "file": "/img/logos/mistral_small.png",
@@ -337,6 +337,10 @@ export const CREATOR_LOGOS: Record<string, CreatorLogoInfo> = {
   "gradium": {
     "file": "/img/logos/gradium.svg",
     "name": "Gradium"
+  },
+  "spacexai": {
+    "file": "/img/logos/spacexai.svg",
+    "name": "SpaceXAI"
   },
   "async": {
     "file": "/img/logos/async.jpg",
